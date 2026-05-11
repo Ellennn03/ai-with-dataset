@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tangram Puzzle Solver</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Tangram Solver</h1>
+            <p>Recursive Backtracking &nbsp;|&nbsp; CSP with Forward Checking &nbsp;|&nbsp; A* Search</p>
+        </header>
+
+        <div class="controls">
+            <div class="control-group">
+                <label for="shape-select">Target Shape:</label>
+                <select id="shape-select"></select>
+            </div>
+            <div class="control-group">
+                <label for="algorithm-select">Algorithm:</label>
+                <select id="algorithm-select">
+                    <option value="backtracking">Backtracking</option>
+                    <option value="csp">CSP + Forward Checking</option>
+                    <option value="astar">A* Search</option>
+                    <option value="compare">Compare All</option>
+                </select>
+            </div>
+            <button id="solve-btn" class="btn-primary">Solve</button>
+            <div class="loading" id="loading" style="display:none;">Solving&hellip;</div>
+        </div>
+
+        <div class="main-panel">
+            <div class="canvas-container">
+                <p class="canvas-caption">Solution Canvas</p>
+                <canvas id="solution-canvas" width="400" height="400"></canvas>
+                <div class="animation-controls">
+                    <label>Step:
+                        <input type="range" id="step-slider" min="0" max="7" value="0" disabled>
+                    </label>
+                    <span id="step-info">0/0</span>
+                </div>
+            </div>
+
+            <div class="results-panel">
+                <h3>Results</h3>
+                <table id="results-table">
+                    <thead>
+                        <tr>
+                            <th>Algorithm</th>
+                            <th>Solution</th>
+                            <th>Time (ms)</th>
+                            <th>Memory (MB)</th>
+                            <th>Nodes</th>
+                            <th>Backtracks</th>
+                            <th>Constraints</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+                <p class="hint">Select a shape and algorithm, then click Solve.</p>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
